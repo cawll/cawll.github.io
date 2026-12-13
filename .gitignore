@@ -1,0 +1,3 @@
+# Reservation records contain personal contact data and must never be published.
+*.csv
+reservation-data/

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Support us | C.A.W.L.L.</title><meta name="description" content="Wear the C.A.W.L.L. message. Our T-shirts are currently sold out. Join the next batch with a non-binding reservation in grey or white."><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/support.css"><link rel="icon" href="/assets/logo.webp" type="image/webp"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="logo-band"><a href="/" aria-label="C.A.W.L.L. Home"><svg class="logo-symbol" viewBox="130 15 460 560" width="112" height="136.35" aria-hidden="true" focusable="false"><image href="/assets/logo.webp" width="700" height="806"></image></svg></a></div><div class="nav-bar"><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation"><a href="/about.html">About</a><a href="/discover.html">Discover more</a><a href="/news.html">News</a><a href="/support.html">Support us</a></nav></div><div class="logo-signature"><a class="logo-lettering" href="/" aria-label="C.A.W.L.L. - Committee Against Wheel Lobbies in Locomotion - Home"><svg viewBox="0 590 700 195" width="700" height="195" aria-hidden="true" focusable="false"><image href="/assets/logo.webp" width="700" height="806"></image></svg></a></div></header>
+<main id="main" class="support-page">
+  <section class="support-intro" aria-labelledby="support-title">
+    <span class="eyebrow">Wear the message. Spread the idea.</span>
+    <h1 id="support-title">Support <em>us.</em></h1>
+    <p>Our logo starts conversations. Our T-shirts take the message further.</p>
+    <p class="support-purpose">By wearing C.A.W.L.L., you help more people discover what we stand for. We keep prices as low as possible and make no profit from these T-shirts. Our only aim is to spread the word.</p>
+  </section>
+  <div class="merch-layout">
+    <figure class="shirt-photo">
+      <img src="/assets/supporter-2-private.webp" width="800" height="1600" alt="A C.A.W.L.L. supporter holding up the grey T-shirt with the green snake and wheel logo." fetchpriority="high">
+      <figcaption>A grey T-shirt from our previous batch. Requested colours for the next batch: grey or white.</figcaption>
+    </figure>
+    <section class="reservation" aria-labelledby="shirt-title">
+      <span class="stock-label">Currently sold out</span>
+      <h2 id="shirt-title">The C.A.W.L.L. T-shirt</h2>
+      <p class="shirt-price">€18<a href="#price-note" aria-label="Read the price note">*</a> <span>per T-shirt</span></p>
+      <p class="muted">The previous batch is gone. Leave your preferences for the next supplier order and we will contact you by email before anything is confirmed.</p>
+      <div class="reservation-promise"><strong>A reservation, not a purchase.</strong><p>No payment now. No commitment to buy. We will confirm availability, sizing, the final price and delivery arrangements with you first.</p></div>
+      <form id="reservation-form" action="https://formsubmit.co/cawll.info@gmail.com" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="CAWLL - T-shirt reservation">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_url" value="https://cawll.github.io/support.html">
+        <input type="hidden" name="_next" value="https://cawll.github.io/reservation-sent.html">
+        <div class="form-trap" aria-hidden="true"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <h3>Join the next batch</h3>
+        <p class="form-help" id="preferences-help">Choose your preferred colour, size and quantity. Add another combination if you need more than one size or colour.</p>
+        <div id="shirt-options">
+          <fieldset class="shirt-choice">
+            <legend>T-shirt preference <span class="row-number">1</span></legend>
+            <div class="choice-fields">
+              <label>Colour<select name="Colour" required><option value="" selected disabled>Select colour</option><option value="Grey">Grey</option><option value="White">White</option></select></label>
+              <label>Size<select name="Size" required><option value="" selected disabled>Select size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option value="Other">Other - add a note</option></select></label>
+              <label>Quantity<input name="Quantity" type="number" min="1" max="99" step="1" value="1" required inputmode="numeric"></label>
+            </div>
+            <button type="button" class="remove-choice" hidden>Remove this combination</button>
+          </fieldset>
+        </div>
+        <button type="button" id="add-choice" class="secondary-button" hidden>Add another size or colour</button>
+        <label class="contact-field">Your email<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com" aria-describedby="email-help"></label>
+        <p id="email-help" class="form-help">We will write here about your reservation.</p>
+        <label class="contact-field">Name <span class="optional">(optional)</span><input name="Name" type="text" autocomplete="name" maxlength="100"></label>
+        <label class="contact-field">Notes <span class="optional">(optional)</span><textarea name="Notes" rows="3" maxlength="1000" placeholder="A different size, a question, or anything else we should know."></textarea></label>
+        <label class="agreement"><input type="checkbox" name="Reservation acknowledged" value="Yes" required><span>I understand this is a non-binding reservation and the final price may change. C.A.W.L.L. may contact me by email about this request.</span></label>
+        <p class="privacy-note">Your email and preferences are sent to C.A.W.L.L. through <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a> to manage this reservation, not for marketing. To change or cancel your request, or ask us to delete it, write to <a href="mailto:cawll.info@gmail.com">cawll.info@gmail.com</a>.</p>
+        <button class="button reserve-button" type="submit">Send my reservation</button>
+        <p id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+        <p class="email-fallback">Prefer email? <a id="email-reservation" href="mailto:cawll.info@gmail.com?subject=CAWLL%20-%20T-shirt%20reservation">Write to us directly</a>.</p>
+      </form>
+      <section id="reservation-success" class="reservation-success" hidden tabindex="-1" aria-labelledby="success-title"><h3 id="success-title">Your request has been sent.</h3><p>Thank you for helping spread the message. We will email you before the next order to confirm the details. Nothing has been purchased or charged.</p><p id="reservation-reference"></p><p>For changes, contact <a href="mailto:cawll.info@gmail.com">cawll.info@gmail.com</a>.</p></section>
+    </section>
+  </div>
+  <p id="price-note" class="price-note"><strong>* About the price:</strong> €18 per T-shirt was the price for our previous order. The next batch may cost more if our supplier's prices increase. We will confirm the final price with you before you decide whether to proceed.</p>
+</main>
+<footer><span>C.A.W.L.L.</span><p>Committee Against Wheel Lobbies in Locomotion</p><small>© 2026</small></footer><script src="/app.js"></script><a class="instagram-float" href="https://www.instagram.com/cawll_official?gwpx=MWZ1OHVzY283aDA1bw==" target="_blank" rel="noopener noreferrer" aria-label="Follow C.A.W.L.L. on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg><span><strong>Follow us on Instagram</strong><small>@cawll_official</small></span></a><script type="module" src="/support.js"></script></body></html>
