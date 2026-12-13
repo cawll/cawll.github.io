@@ -28,10 +28,6 @@ export function reservationCsv(reservation) {
   return '\uFEFF' + [header, ...records].map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
 }
 
-export function responseAccepted(response) {
-  return (response?.success === true || response?.success === 'true') && !/activat|confirm your email|verify your email/i.test(response?.message || '');
-}
-
 if (typeof document !== 'undefined') {
   const form = document.getElementById('reservation-form');
   if (form) {
@@ -44,6 +40,21 @@ if (typeof document !== 'undefined') {
     let pending = false;
     let reservationId = '';
     let createdAt = '';
+    let submissionData = null;
+
+    // Native multipart submission preserves CSV attachments and the service spam check.
+    form.addEventListener('formdata', event => {
+      if (!submissionData) return;
+      for (const key of [...event.formData.keys()]) event.formData.delete(key);
+      for (const [key, value] of submissionData) event.formData.append(key, value);
+    });
+    window.addEventListener('pageshow', () => {
+      pending = false;
+      submissionData = null;
+      submitButton.disabled = false;
+      submitButton.textContent = 'Send my reservation';
+      status.textContent = '';
+    });
     addButton.hidden = false;
 
     function updateRows() {
@@ -95,7 +106,7 @@ if (typeof document !== 'undefined') {
       } catch { /* The direct email link remains available before preferences are complete. */ }
     });
 
-    form.addEventListener('submit', async event => {
+    form.addEventListener('submit', event => {
       event.preventDefault();
       if (pending || !form.reportValidity()) return;
       if (new FormData(form).get('_honey')) return;
@@ -107,6 +118,8 @@ if (typeof document !== 'undefined') {
         return;
       }
       const data = new FormData();
+      data.set('_next', 'https://cawll.github.io/reservation-sent.html');
+      data.set('_honey', '');
       data.set('_subject', `CAWLL - T-shirt reservation - ${reservation.id}`);
       data.set('_template', 'table');
       data.set('_url', 'https://cawll.github.io/support.html');
@@ -128,28 +141,19 @@ if (typeof document !== 'undefined') {
       submitButton.textContent = 'Sending...';
       status.dataset.state = 'sending';
       status.textContent = 'Sending your request. Please keep this page open.';
-      const controller = new AbortController();
-      const timeout = setTimeout(()=>controller.abort(),30000);
       try {
-        const response = await fetch('https://formsubmit.co/ajax/cawll.info@gmail.com', {method:'POST',headers:{Accept:'application/json'},body:data,signal:controller.signal});
-        const result = await response.json();
-        if (!response.ok || !responseAccepted(result)) throw new Error('not-confirmed');
-        form.hidden = true;
-        const success = document.getElementById('reservation-success');
-        document.getElementById('reservation-reference').textContent = `Your reference: ${reservation.id}`;
-        success.hidden = false;
-        success.focus();
+        submissionData = data;
+        HTMLFormElement.prototype.submit.call(form);
       } catch {
+        pending = false;
+        submissionData = null;
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send my reservation';
         status.dataset.state = 'error';
-        status.textContent = 'We could not confirm delivery. Your details are still here. Please email your request using the link below, and include the reference so we can avoid duplicates.';
+        status.textContent = 'We could not open the submission service. Your details are still here. Please send your request by email using the link below.';
         fallback.href = `mailto:cawll.info@gmail.com?subject=${encodeURIComponent('CAWLL - T-shirt reservation')}&body=${encodeURIComponent(emailBody(reservation))}`;
         fallback.textContent = 'Send these preferences by email';
         status.focus();
-      } finally {
-        clearTimeout(timeout);
-        pending = false;
-        submitButton.disabled = false;
-        submitButton.textContent = 'Send my reservation';
       }
     });
   }
